@@ -62,28 +62,63 @@ export function globe(host, reduced) {
     ball(world,brass,1.61*Math.sin(a),-1.8,1.61*Math.cos(a),.036,i%2?.04:.076,.036)
   }
   const love=heart(0,1.53,.26,.236,red)
+  // Paint one continuous face on the head, in longitude/latitude radians.
+  const face=document.createElement('canvas')
+  face.width=2048
+  face.height=1024
+  const ctx=face.getContext('2d')
+  ctx.fillStyle='#172036'
+  ctx.fillRect(0,0,face.width,face.height)
+  ctx.translate(face.width/4,face.height/2)
+  ctx.scale(face.height/Math.PI,face.height/Math.PI)
+  ctx.fillStyle='#fff9ed'
+  ctx.beginPath()
+  ctx.moveTo(0,-.31)
+  ctx.bezierCurveTo(.2,-.31,.21,-.54,.55,-.54)
+  ctx.bezierCurveTo(1.04,-.54,1.22,.64,.77,.98)
+  ctx.bezierCurveTo(.44,1.2,-.44,1.2,-.77,.98)
+  ctx.bezierCurveTo(-1.22,.64,-1.04,-.54,-.55,-.54)
+  ctx.bezierCurveTo(-.21,-.54,-.2,-.31,0,-.31)
+  ctx.fill()
+  for(const side of [-1,1]){
+    ctx.save()
+    ctx.scale(side,1)
+    ctx.strokeStyle='#17152a'
+    ctx.lineCap='round'
+    ctx.lineWidth=.065
+    ctx.beginPath()
+    ctx.moveTo(.24,.055)
+    ctx.bezierCurveTo(.29,-.075,.45,-.08,.52,.038)
+    ctx.stroke()
+    ctx.translate(.65,.22)
+    ctx.scale(1,.53)
+    const blush=ctx.createRadialGradient(0,0,0,0,0,.25)
+    blush.addColorStop(0,'#ff7d80')
+    blush.addColorStop(.52,'#ff9597')
+    blush.addColorStop(1,'rgba(255,145,145,0)')
+    ctx.fillStyle=blush
+    ctx.fillRect(-.26,-.26,.52,.52)
+    ctx.restore()
+  }
+  const map=new T.CanvasTexture(face)
+  map.colorSpace=T.SRGBColorSpace
+  const plumage=new T.MeshPhongMaterial({map,specular:0x101018})
   function penguin(side){
     ball(world,new T.MeshBasicMaterial({color:0x896988,transparent:true,opacity:.21}),
       side*.55,-1.25,.53,.49,.038,.39)
     const p=new T.Group()
     world.add(p)
-    p.position.set(side*.553,-.52,.48)
-    p.rotation.z=side*.13
-    p.rotation.y=-side*.22
+    p.position.set(side*.61,-.52,.48)
+    p.rotation.z=side*.085
+    p.rotation.y=-side*.16
     ball(p,ink,0,0,0,.57,.74,.5)
     ball(p,white,0,-.12,.19,.48,.58,.38)
     for(const s of [-1,1]){
       ball(p,0xff9020,s*.23,-.661,.18,.216,.106,.29)
       ball(p,ink,.51*s,-.025,.1,.168,.414,.16).rotation.z=s*.42
     }
-    ball(p,ink,0,.58,0,.613,.596,.55)
-    for(const s of [-1,1]){
-      ball(p,white,s*.18,.53,.219,.394,.416,.377)
-      ball(p,0xff8c89,s*.336,.445,.57,.091,.051,.023)
-      const eye=mesh(p,new T.TorusGeometry(.08,.018,8,24,Math.PI),ink,s*.215,.57,.604)
-      eye.scale.y=.78
-    }
-    ball(p,0xff9115,0,.47,.62,.111,.069,.08)
+    ball(p,plumage,0,.58,0,.613,.596,.55)
+    ball(p,0xff9115,0,.47,.54,.111,.062,.092)
     const scarf=side<0?red:0xe32647
     ball(p,scarf,0,.18,.05,.624,.138,.565)
     ball(p,scarf,side*.3,-.035,.54,.112,.284,.066).rotation.z=side*.24
