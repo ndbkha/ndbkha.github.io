@@ -29,6 +29,8 @@ jobs:
       - run: npm run build
         env:
           STATIC_EXPORT: 'true'
+      - name: Include standalone Christmas card
+        run: install -D -m 644 thiep-noel/index.html out/thiep-noel/index.html
       - uses: actions/upload-pages-artifact@v3
         with:
           path: out

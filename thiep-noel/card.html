@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Merry Christmas • Gửi bé Ngân</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#340613;color:#fff0cf;font-family:Georgia,'Times New Roman',serif}
+main{min-height:100svh;position:relative;overflow:hidden;display:grid;justify-items:center;align-content:center;background:radial-gradient(ellipse at 50% 47%,#ac2032 0%,#80132a 38%,#50091b 73%,#2b0411)}
+#sky,main:after{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+main:after{content:"";opacity:.09;background:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' width='180' height='180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath filter='url(%23n)' opacity='1' d='M0 0H180V180H0z'/%3E%3C/svg%3E")}
+header,button,#globe{position:relative}
+header{text-align:center}
+small{display:flex;align-items:center;justify-content:center;gap:16px;font:600 clamp(10px,1.45svh,15px) Arial,sans-serif;letter-spacing:.32em;color:#ffd593}
+small:before,small:after{content:'';width:50px;height:1px;background:linear-gradient(90deg,transparent,#f2bd78)}
+small:after{transform:rotate(180deg)}
+h1{font:italic 400 min(11.6vw,11.7svh)/1.12 'Times New Roman',serif;letter-spacing:-.055em;margin:.09em 0 0;text-shadow:0 4px 18px #580717}
+#globe{width:min(100vw,68svh);aspect-ratio:1;touch-action:none;cursor:grab}
+#globe:active{cursor:grabbing}
+#globe:before{content:'';position:absolute;inset:89% 13% 0;background:radial-gradient(ellipse,#21000ae6,transparent 69%);filter:blur(5px)}
+canvas{position:relative;display:block}
+button{border:none;cursor:pointer;color:inherit;display:flex;align-items:center;justify-content:center;transition:transform .25s;background:none}
+button:hover{transform:scale(1.05)}
+button:active{transform:scale(.97)}
+#open{background:linear-gradient(#fff6da,#ffd7a1);color:#710f22;border-radius:50px;padding:0 34px;gap:12px;height:clamp(46px,6.6svh,60px);font:600 18px Georgia,serif;box-shadow:0 6px 20px #42051388;outline:1px solid #ffda9177;outline-offset:4px;margin:1svh 0}
+#sound,#close{position:absolute;right:20px;top:20px;width:44px;height:44px;border:1px solid #ffe8ae70;border-radius:50%;z-index:1}
+#sound[aria-pressed=true] .slash{display:none}
+dialog{background:#fff2d8;color:#531425;border:none;width:min(430px,90vw);max-height:90svh;padding:12px;box-shadow:0 25px 90px #22010da1;transform-origin:left;overflow:auto}
+dialog[open]{animation:unfold .65s ease-out}
+@keyframes unfold{from{opacity:0;transform:perspective(950px) rotateY(-78deg)}}
+dialog::backdrop{background:#240211a8;backdrop-filter:blur(7px)}
+article{border:1px solid #c79258;padding:32px clamp(15px,5vw,36px);font-size:clamp(17px,2.4svh,20px);line-height:1.55}
+#close{border:none;top:13px;right:13px;font-size:26px}
+h2,footer{font:italic 32px Georgia,serif;color:#9c1930;margin:0}
+footer{text-align:right;font-size:24px}
+@media(max-width:620px){#sound{top:6px;right:6px}small:before,small:after{width:26px}main{padding:58px 0 32px}}
+@media(max-aspect-ratio: 3/5){#globe{margin:3svh 0}h1{margin-top:.3em}}
+@media(prefers-reduced-motion:reduce){dialog[open]{animation:none}}
+</style>
+<main>
+<canvas id="sky" aria-hidden="true"></canvas>
+<button id="sound" aria-label="Nhạc Giáng sinh" aria-pressed="false">
+<svg width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linecap="round"><path d="M9 18V6l11-3v12"/><ellipse cx="6" cy="18" rx="3" ry="2.5"/><ellipse cx="17" cy="15" rx="3" ry="2.5"/><path class="slash" d="M3 3l18 18" stroke="#650e20" stroke-width="5"/><path class="slash" d="M3 3l18 18"/></svg>
+</button>
+<header><small>GỬI BÉ NGÂN</small><h1>Merry Christmas</h1></header>
+<div id="globe" role="img" aria-label="Đôi chim cánh cụt trong quả cầu tuyết. Vuốt để xoay."></div>
+<button id="open"><svg width="23" height="22" viewBox="0 0 24 22" stroke="currentColor" stroke-width="1.5" fill="none"><rect x="1" y="3" width="22" height="16" rx="3"/><path d="m2 5 10 7 10-7"/></svg>Mở thiệp</button>
+</main>
+<dialog aria-labelledby="dear">
+<button id="close" aria-label="Đóng thiệp">×</button>
+<article>
+<h2 id="dear">Bé Ngân ơi,</h2>
+<p>Tui làm cái thiệp này tặng Ngân. Chúc Ngân một mùa Giáng sinh thật vui!</p>
+<p>Chủ nhật này Ngân đi chơi với tui nha! Mình đi ngắm đèn rồi ăn gì ngon ngon. Ngân chọn quán, tui chở.</p>
+<footer>Kha ♥</footer>
+</article>
+</dialog>
+<!-- bundle -->
+</html>
