@@ -63,46 +63,67 @@ export function globe(host, reduced) {
   }
   const love=heart(0,1.53,.26,.236,red)
   // Paint one continuous face on the head, in longitude/latitude radians.
-  const face=document.createElement('canvas')
-  face.width=2048
-  face.height=1024
-  const ctx=face.getContext('2d')
-  ctx.fillStyle='#172036'
-  ctx.fillRect(0,0,face.width,face.height)
-  ctx.translate(face.width/4,face.height/2)
-  ctx.scale(face.height/Math.PI,face.height/Math.PI)
-  ctx.fillStyle='#fff9ed'
-  ctx.beginPath()
-  ctx.moveTo(0,-.31)
-  ctx.bezierCurveTo(.2,-.31,.21,-.54,.55,-.54)
-  ctx.bezierCurveTo(1.04,-.54,1.22,.64,.77,.98)
-  ctx.bezierCurveTo(.44,1.2,-.44,1.2,-.77,.98)
-  ctx.bezierCurveTo(-1.22,.64,-1.04,-.54,-.55,-.54)
-  ctx.bezierCurveTo(-.21,-.54,-.2,-.31,0,-.31)
-  ctx.fill()
-  for(const side of [-1,1]){
-    ctx.save()
-    ctx.scale(side,1)
-    ctx.strokeStyle='#17152a'
-    ctx.lineCap='round'
-    ctx.lineWidth=.065
+  function plumage(lashes){
+    const face=document.createElement('canvas')
+    face.width=2048
+    face.height=1024
+    const ctx=face.getContext('2d')
+    ctx.fillStyle='#172036'
+    ctx.fillRect(0,0,face.width,face.height)
+    ctx.translate(face.width/4,face.height/2)
+    ctx.scale(face.height/Math.PI,face.height/Math.PI)
+    ctx.fillStyle='#fff9ed'
     ctx.beginPath()
-    ctx.moveTo(.24,.055)
-    ctx.bezierCurveTo(.29,-.075,.45,-.08,.52,.038)
-    ctx.stroke()
-    ctx.translate(.65,.22)
-    ctx.scale(1,.53)
-    const blush=ctx.createRadialGradient(0,0,0,0,0,.25)
-    blush.addColorStop(0,'#ff7d80')
-    blush.addColorStop(.52,'#ff9597')
-    blush.addColorStop(1,'rgba(255,145,145,0)')
-    ctx.fillStyle=blush
-    ctx.fillRect(-.26,-.26,.52,.52)
-    ctx.restore()
+    ctx.moveTo(0,-.31)
+    ctx.bezierCurveTo(.2,-.31,.21,-.54,.55,-.54)
+    ctx.bezierCurveTo(1.04,-.54,1.22,.64,.77,.98)
+    ctx.bezierCurveTo(.44,1.2,-.44,1.2,-.77,.98)
+    ctx.bezierCurveTo(-1.22,.64,-1.04,-.54,-.55,-.54)
+    ctx.bezierCurveTo(-.21,-.54,-.2,-.31,0,-.31)
+    ctx.fill()
+    for(const side of [-1,1]){
+      ctx.save()
+      ctx.scale(side,1)
+      ctx.strokeStyle='#17152a'
+      ctx.fillStyle='#17152a'
+      ctx.lineCap='round'
+      ctx.lineJoin='round'
+      ctx.lineWidth=.065
+      ctx.beginPath()
+      ctx.moveTo(.24,.055)
+      ctx.bezierCurveTo(.29,-.075,.45,-.08,.52,.038)
+      ctx.stroke()
+      if(lashes){
+        ctx.lineWidth=.01
+        for(const [x0,y0,cx,cy,x1,y1,nx,ny] of [
+          [.472,-.014,.575,-.038,.685,-.102,.015,.018],
+          [.503,.015,.625,.012,.748,-.032,.009,.021],
+          [.516,.04,.608,.058,.696,.038,.004,.019],
+        ]){
+          ctx.beginPath()
+          ctx.moveTo(x0-nx,y0-ny)
+          ctx.quadraticCurveTo(cx-nx*.32,cy-ny*.32,x1,y1)
+          ctx.quadraticCurveTo(cx+nx*.32,cy+ny*.32,x0+nx,y0+ny)
+          ctx.closePath()
+          ctx.fill()
+          ctx.stroke()
+        }
+      }
+      ctx.translate(.65,.22)
+      ctx.scale(1,.53)
+      const blush=ctx.createRadialGradient(0,0,0,0,0,.25)
+      blush.addColorStop(0,'#ff7d80')
+      blush.addColorStop(.52,'#ff9597')
+      blush.addColorStop(1,'rgba(255,145,145,0)')
+      ctx.fillStyle=blush
+      ctx.fillRect(-.26,-.26,.52,.52)
+      ctx.restore()
+    }
+    const map=new T.CanvasTexture(face)
+    map.colorSpace=T.SRGBColorSpace
+    map.anisotropy=renderer.capabilities.getMaxAnisotropy()
+    return new T.MeshPhongMaterial({map,specular:0x101018})
   }
-  const map=new T.CanvasTexture(face)
-  map.colorSpace=T.SRGBColorSpace
-  const plumage=new T.MeshPhongMaterial({map,specular:0x101018})
   function penguin(side){
     ball(world,new T.MeshBasicMaterial({color:0x896988,transparent:true,opacity:.21}),
       side*.55,-1.25,.53,.49,.038,.39)
@@ -117,7 +138,7 @@ export function globe(host, reduced) {
       ball(p,0xff9020,s*.23,-.661,.18,.216,.106,.29)
       ball(p,ink,.51*s,-.025,.1,.168,.414,.16).rotation.z=s*.42
     }
-    ball(p,plumage,0,.58,0,.613,.596,.55)
+    ball(p,plumage(side>0),0,.58,0,.613,.596,.55)
     ball(p,0xff9115,0,.47,.54,.111,.062,.092)
     const scarf=side<0?red:0xe32647
     ball(p,scarf,0,.18,.05,.624,.138,.565)
